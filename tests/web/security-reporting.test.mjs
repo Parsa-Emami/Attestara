@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSecurityReporting, reportURL } from '../../scripts/check-security-reporting.mjs';
+import { checkSecurityReporting, checkWithRetry, reportURL } from '../../scripts/check-security-reporting.mjs';
 
 test('private reporting check reads the setting without credentials or submitting a report', async () => {
   const result = await checkSecurityReporting(async (url, options) => {
@@ -28,4 +28,19 @@ test('unavailable, malformed and ambiguous responses cannot certify reporting', 
     await assert.rejects(checkSecurityReporting(async () => new Response(body)));
   }
   await assert.rejects(checkSecurityReporting(async () => { throw new Error('offline'); }), /offline/);
+});
+
+test('transient endpoint failure retries but disabled and denied stay explicit', async () => {
+  let count = 0;
+  const delays = [];
+  const actual = await checkWithRetry(async () => {
+    if (++count < 3) throw Object.assign(new Error('unavailable'), { status: 503 });
+    return { enabled: true };
+  }, async ms => delays.push(ms));
+  assert.equal(actual.enabled, true);
+  assert.deepEqual(delays, [1000, 2000]);
+  count = 0;
+  assert.equal((await checkWithRetry(async () => { count++; return { enabled: false }; })).enabled, false);
+  assert.equal(count, 1);
+  await assert.rejects(checkWithRetry(async () => { throw Object.assign(new Error('denied'), { status: 403 }); }, async () => assert.fail('unexpected retry')), /denied/);
 });

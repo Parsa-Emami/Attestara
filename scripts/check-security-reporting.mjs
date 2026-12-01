@@ -10,18 +10,32 @@ export async function checkSecurityReporting(fetcher = fetch) {
     method: 'GET', redirect: 'error', signal: AbortSignal.timeout(10000),
     headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10', 'User-Agent': 'Attestara-security-reporting-check' },
   });
-  if (response.status !== 200) throw new Error('GitHub reporting status is unavailable.');
+  if (response.status !== 200) throw Object.assign(new Error(`GitHub reporting status is unavailable (HTTP ${response.status}).`), { status: response.status });
   const body = await response.json();
   if (typeof body?.enabled !== 'boolean') throw new Error('GitHub reporting status is invalid.');
   return { repository, enabled: body.enabled, reportURL };
 }
 
+export async function checkWithRetry(check = checkSecurityReporting, pause = ms => new Promise(resolve => setTimeout(resolve, ms))) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await check();
+    } catch (error) {
+      const transient = [408, 429, 500, 502, 503, 504].includes(error.status) ||
+        ['TimeoutError', 'AbortError', 'TypeError'].includes(error.name);
+      if (!transient || attempt === 2) throw error;
+      await pause(1000 * 2 ** attempt);
+    }
+  }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const result = await checkSecurityReporting();
+    const result = await checkWithRetry();
     console.log(JSON.stringify({ ...result, checkedAt: new Date().toISOString() }));
     process.exitCode = result.enabled ? 0 : 2;
-  } catch {
+  } catch (error) {
+    console.error(JSON.stringify({ status: 'unavailable', http_status: Number.isInteger(error.status) ? error.status : null, checkedAt: new Date().toISOString() }));
     console.error('GitHub reporting status unavailable; do not claim that private reporting is enabled.');
     process.exitCode = 1;
   }
