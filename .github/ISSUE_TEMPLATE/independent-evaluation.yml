@@ -11,7 +11,8 @@ body:
   - type: input
     id: revision
     attributes:
-      label: Exact source commit or published release
+      label: Exact source commit
+      description: Enter the full 40-character Git SHA. Include the release tag if you tested a published build.
     validations:
       required: true
   - type: textarea
@@ -32,6 +33,13 @@ body:
     attributes:
       label: Actual result and limitations
       description: Provide synthetic reproduction steps or redacted diagnostics. Do not include sensitive material.
+    validations:
+      required: true
+  - type: textarea
+    id: relationship
+    attributes:
+      label: Relationship to the project
+      description: State whether you maintain, contribute to, or have another relationship with Attestara. Include only information relevant to the evaluation.
     validations:
       required: true
   - type: dropdown
