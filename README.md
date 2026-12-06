@@ -93,6 +93,7 @@ CLI, evidence formats, browser viewer and installation documentation.
 
 - [Report a bug](https://github.com/Parsa-Emami/Attestara/issues/new?template=bug_report.yml) with synthetic inputs and redacted observations.
 - [Suggest an improvement](https://github.com/Parsa-Emami/Attestara/issues/new?template=improvement.yml) with a bounded acceptance test.
+- [Submit an independent product evaluation](https://github.com/Parsa-Emami/Attestara/issues/new?template=independent-evaluation.yml) after trying the documented synthetic CLI and viewer workflow. Include the exact source commit, setup steps, and any limitations.
 - [Read the contribution workflow](CONTRIBUTING.md) before opening a pull request.
 
 Use [private security reporting](SECURITY.md) for vulnerabilities rather than
