@@ -8,18 +8,21 @@ assesses Ed25519 signatures against independently configured trust. Immutable
 local snapshots support restart, backup and restore into a new store.
 Policy decisions, byte integrity and signer trust are separate assessments.
 
+## Open the viewer
+
+**[Try the Passport viewer](https://parsa-emami.github.io/Attestara/#passport)** · No install or account required.
+
+1. Open the viewer and select **Load example** to inspect the bundled synthetic release passport.
+2. Compare **Reported policy** (`pass`), **Byte integrity** (Not checked), and **Signer trust** (Not checked). The viewer’s own assessment stays **Unverified**: the displayed policy result is a claim from the passport, not an independent check.
+3. Want to compare an actual CLI verification? Follow the [synthetic CLI walkthrough](docs/release/USER_GUIDE.md#reproduce-the-c30-cli-result-transcript). It demonstrates a valid fixture and a tampered-byte rejection.
+
+You can also inspect a passport JSON file on your device without uploading it. The browser viewer does not verify hashes, signatures, or signer trust; use the local CLI for those checks.
+
 ## Attestara 2.0 work in progress
 
 The v1.0.0 release remains unchanged. The next version adds a local, read-only `provenance` command to compare in-toto Statement v1 / SLSA provenance v1 subject digests with validated manifest files. It does **not** verify provenance signatures or builder identity and always reports signer trust as `unverified`.
 
 [Version 2 roadmap](docs/roadmap/ATTESTARA_V2.md) · [SLSA subject binding scope](docs/engineering/SLSA_STATEMENT_BINDING.md). No v2 release or SLSA compliance claim is made.
-
-## Open the viewer
-
-[Use the browser viewer](https://parsa-emami.github.io/Attestara/#passport).
-Select a passport JSON file to inspect its claims without uploading it.
-The viewer does not verify hashes, signatures or signer trust and has no accounts
-or server-side evidence storage. Use the local CLI for those operations.
 
 ## Install and run locally
 
