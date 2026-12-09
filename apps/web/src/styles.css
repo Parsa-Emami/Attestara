@@ -1,6 +1,16 @@
 @import url('./tokens.css');
 
 * { box-sizing: border-box; }
+.glyph { display: inline-block; flex: none; width: 1.25rem; height: 1.25rem; background: currentColor; mask: var(--glyph) center / contain no-repeat; }
+.glyph-mark { width: 1.65rem; height: 1.65rem; }
+.glyph-arrow { --glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h13m-6-6%206%206-6%206%22%2F%3E%3C%2Fsvg%3E"); }
+.glyph-file { --glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%203h6l4%204v14H7z%22%2F%3E%3Cpath%20d%3D%22M13%203v5h4M10%2013h4m-4%204h4%22%2F%3E%3C%2Fsvg%3E"); }
+.glyph-lock { --glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%2214%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%2010V7a4%204%200%200%201%208%200v3m-4%204v2%22%2F%3E%3C%2Fsvg%3E"); }
+.glyph-terminal { --glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22m7%209%203%203-3%203m6%200h4%22%2F%3E%3C%2Fsvg%3E"); }
+.glyph-layers { --glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5zm-9%209%209%205%209-5m-18%204%209%205%209-5%22%2F%3E%3C%2Fsvg%3E"); }
+.glyph-key { --glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2215%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22m11%2012%208-8m-3%203%203%203m-5-1%202%202%22%2F%3E%3C%2Fsvg%3E"); }
+.glyph-code { --glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m8%206-6%206%206%206m8-12%206%206-6%206m-2-14-4%2016%22%2F%3E%3C%2Fsvg%3E"); }
+.glyph-mark { --glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m16%203%2011%206v13l-11%207-11-7V9z%22%2F%3E%3Cpath%20d%3D%22m11%2017%203.2%203.2%207-8.4%22%2F%3E%3C%2Fsvg%3E"); }
 body { margin: 0; min-width: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
@@ -49,7 +59,7 @@ main.shell { min-height: 70vh; padding-block: clamp(1.5rem, 4vw, 3.4rem); }
 .orbit-c { --size: 51%; background: radial-gradient(circle,#7d5cc65e,transparent 72%); }
 .art-center { z-index: 1; }
 .art-center .mark { inline-size: clamp(5rem,11vw,9rem); block-size: clamp(5rem,11vw,9rem); border-radius: 22%; color: #e6dbff; border-color: #a38cdb; box-shadow: inset 0 1px #fdedff4d,0 1.4rem 4rem #0a071f91; background: linear-gradient(155deg,#52427a,#221935); }
-.art-center svg { width: 64%; height: 64%; }
+.art-center .glyph-mark { width: 64%; height: 64%; }
 .art-label { position: absolute; color: #d0c5ed; font: 630 .62rem/1.4 var(--mono); letter-spacing: .10em; border: 1px solid #655383; background: #211b34; border-radius: .36rem; padding: .32rem .55rem; }
 .art-local { top: 12%; right: 0; }.art-sha { bottom: 10%; left: 0; }
 .hero-compact { padding-block: clamp(1.4rem, 4vw, 2.7rem); grid-template-columns: minmax(0,1fr) auto; }
@@ -63,7 +73,7 @@ main.shell { min-height: 70vh; padding-block: clamp(1.5rem, 4vw, 3.4rem); }
 .trust-list { margin: .72rem 0 0; }
 .trust-list > div { border-top: 1px solid var(--line); padding-block: .52rem; }
 .trust-list dt { display: flex; gap: .55rem; align-items: center; font-weight: 720; font-size: .83rem; }
-.trust-list dt svg { width: 1rem; height: 1rem; color: var(--accent); }
+.trust-list dt .glyph { width: 1rem; height: 1rem; color: var(--accent); }
 .trust-list dd { margin: .06rem 0 0 1.55rem; color: var(--muted); font-size: .78rem; }
 .trust-panel { background: radial-gradient(ellipse at 90% 0,#382e53ac,transparent 70%),#161521; }
 .file-button { position: relative; cursor: pointer; overflow: hidden; }
@@ -100,7 +110,7 @@ main.shell { min-height: 70vh; padding-block: clamp(1.5rem, 4vw, 3.4rem); }
 .notice div { flex: 1; }
 .notice p { margin: .15rem 0 0; color: var(--muted); }
 .text-link { color: var(--accent); display: inline-flex; align-items: center; gap: .35rem; font-weight: 670; text-decoration: underline; text-underline-offset: .2em; min-height: 44px; }
-.text-link svg { width: .9rem; }
+.text-link .glyph { width: .9rem; }
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: .7rem 1.25rem; padding-block: 1.4rem; color: var(--muted); font-size: .79rem; }
 .footer-inner p { margin: .45rem 0 0; color: var(--muted); }
