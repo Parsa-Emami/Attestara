@@ -52,11 +52,38 @@ try {
   assert.equal(await versionLink.getAttribute('href'), '/Attestara/version.json');
   assert.equal(await versionLink.innerText(), 'Viewer build ' + version.viewer_build);
   await page.getByRole('link', { name: 'Passport', exact: true }).click();
+  await page.getByRole('button', { name: 'Load example', exact: true }).focus();
+  const requestsBeforeExample = requests.length;
+  await page.keyboard.press('Enter');
+  const result = page.getByRole('article', { name: 'Passport result' });
+  await result.getByRole('heading', { name: 'attestara-c14-release', exact: true }).waitFor();
+  assert.match(await result.innerText(), /SYNTHETIC EXAMPLE/i);
+  assert.match(await result.innerText(), /Claimed policy decision: pass/);
+  assert.match(await result.innerText(), /Byte integrity\s+Not checked/);
+  assert.match(await result.innerText(), /Signer trust\s+Not checked/);
+  assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'attestara-c14-release');
+  assert.equal(requests.length, requestsBeforeExample);
+  for (const width of [320, 375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Passport overflow at ' + width + 'px');
+  }
+  await page.screenshot({ path: join(diagnostics, 'passport-desktop.png'), fullPage: true });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await result.getByRole('button', { name: 'Clear passport', exact: true }).press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Choose passport file');
+  assert.equal(await result.count(), 0);
+
   await page.getByLabel('Choose passport file').setInputFiles(join(output, 'example-passport.json'));
   await page.getByRole('heading', { name: 'attestara-c14-release', exact: true }).waitFor();
   await page.getByText('Viewer assessment: Unverified', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Clear passport', exact: true }).click();
   await page.getByRole('link', { name: 'Workspace', exact: true }).click();
+  for (const width of [320, 375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Workspace overflow at ' + width + 'px');
+  }
+  await page.screenshot({ path: join(diagnostics, 'workspace-desktop.png'), fullPage: true });
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.getByLabel('Choose JSON file').setInputFiles({ name: 'local-only.json', mimeType: 'application/json', buffer: Buffer.from('{"local_marker":"NEVER_UPLOAD_THIS_MARKER"}') });
   await page.getByRole('heading', { name: 'local-only.json', exact: true }).waitFor();
   assert.equal(await page.getByRole('link', { name: 'Roadmap', exact: true }).count(), 0);
@@ -67,7 +94,7 @@ try {
   assert.deepEqual(errors, []); assert.deepEqual(failures, []);
   assert.ok(requests.every(request => request.method === 'GET' && new URL(request.url).origin === origin && new URL(request.url).pathname.startsWith('/Attestara/') && !request.url.includes('/api/') && !request.url.includes('NEVER_UPLOAD_THIS_MARKER')));
   await page.screenshot({ path: join(diagnostics, 'viewer.png'), fullPage: true });
-  report.checks = ['Real browser loaded the repository subpath and base-prefixed configuration/assets/manifest.', 'Existing passport import and unverified assessment, JSON preview, clear actions and direct hash navigation passed.', '375px reflow passed; selected bytes stayed in the tab; no API, external request, failed response or script error observed.'];
+  report.checks = ['Real browser loaded the repository subpath and base-prefixed configuration/assets/manifest.', 'Existing passport import and unverified assessment, JSON preview, clear actions and direct hash navigation passed.', 'Both views reflowed at 320/375/768/1440px. Keyboard sample/clear and focus passed; built-in demo made no request; imported bytes stayed local.'];
   report.passed = true;
 } catch (error) { report.blockers.push(error.message); }
 finally {
