@@ -157,9 +157,9 @@ export function Passport({ maxPreviewBytes }: { maxPreviewBytes: number }) {
     {passport && <article className="panel preview result" aria-label="Passport result">
       <header className="result-header"><div><div className="eyebrow">02 / {sample ? 'SYNTHETIC EXAMPLE' : 'SELECTED PASSPORT'}</div><h3 ref={resultHeading} tabIndex={-1}>{passport.release_id}</h3></div><button type="button" className="secondary" onClick={clear}>Clear passport</button></header>
       <div className="assessment-grid">
-        <section><span>Reported policy</span><strong>Claimed policy decision: {passport.policy_decision}</strong></section>
-        <section><span>Byte integrity</span><strong>Not checked</strong></section>
-        <section><span>Signer trust</span><strong>Not checked</strong></section>
+        <section aria-label="Reported policy"><span>Reported policy</span><strong>Claimed policy decision: {passport.policy_decision}</strong></section>
+        <section aria-label="Byte integrity"><span>Byte integrity</span><strong>Not checked</strong></section>
+        <section aria-label="Signer trust"><span>Signer trust</span><strong>Not checked</strong></section>
       </div>
       <p className="passport-assessment">Viewer assessment: Unverified</p>
       <p className="muted">All fields below are claims from the {sample ? 'bundled example' : 'selected file'}. This viewer has not checked the passport digest, referenced file bytes or signer trust.</p>

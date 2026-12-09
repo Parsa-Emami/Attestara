@@ -59,8 +59,9 @@ try {
   await result.getByRole('heading', { name: 'attestara-c14-release', exact: true }).waitFor();
   assert.match(await result.innerText(), /SYNTHETIC EXAMPLE/i);
   assert.match(await result.innerText(), /Claimed policy decision: pass/);
-  assert.match(await result.innerText(), /Byte integrity\s+Not checked/);
-  assert.match(await result.innerText(), /Signer trust\s+Not checked/);
+  assert.equal(await result.getByRole('region', { name: 'Byte integrity' }).getByText('Not checked', { exact: true }).count(), 1);
+  assert.equal(await result.getByRole('region', { name: 'Signer trust' }).getByText('Not checked', { exact: true }).count(), 1);
+  await result.locator('h3:focus').waitFor();
   assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'attestara-c14-release');
   assert.equal(requests.length, requestsBeforeExample);
   for (const width of [320, 375, 768, 1440]) {
