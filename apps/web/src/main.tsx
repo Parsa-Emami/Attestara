@@ -70,7 +70,7 @@ function App({ config }: { config: Runtime }) {
         <section className="notice" aria-label="Availability" aria-live="polite"><span className="dot"/><span>{engineState} Local passport viewing does not require the engine.</span></section>
         <Passport maxPreviewBytes={config.maxPreviewBytes}/>
       </>}
-    </main><footer><span>{project.name}</span><span>No telemetry · No automatic file uploads</span></footer>
+    </main><footer><span>{project.name}</span>{staticPages && <a href={`${import.meta.env.BASE_URL}version.json`} aria-label="Viewer build metadata">Viewer build <code>{__ATTESTARA_VIEWER_BUILD__}</code></a>}<span>No telemetry · No automatic file uploads</span></footer>
   </div>;
 }
 

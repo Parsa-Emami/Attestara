@@ -22,6 +22,7 @@
     "setup": "node scripts/oss-bootstrap.mjs setup",
     "doctor": "node scripts/oss-bootstrap.mjs doctor",
     "security:check": "node scripts/check-security-reporting.mjs",
+    "version:plan": "node scripts/version-plan.mjs",
     "release:check": "node scripts/release-gate.mjs",
     "test:clone": "node scripts/clone-smoke.mjs",
     "package": "bash scripts/package.sh",
