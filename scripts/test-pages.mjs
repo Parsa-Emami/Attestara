@@ -29,7 +29,12 @@ try {
   assert.equal(manifest.scope, './'); assert.equal(manifest.start_url, './'); assert.equal(manifest.icons[0].src, './icon.svg');
   const config = JSON.parse(await readFile(join(output, 'runtime-config.json'))); assert.equal(config.engineEnabled, false);
   const deployment = JSON.parse(await readFile(join(output, 'deployment.json'))); assert.equal(deployment.engine_hosted, false);
+  const version = JSON.parse(await readFile(join(output, 'version.json')));
+  assert.equal(version.source_commit, deployment.source_commit);
+  assert.equal(version.publishes_release, false);
+  assert.match(version.viewer_build, /[-+]dev\./);
   report.source_commit = deployment.source_commit;
+  report.viewer_build = version.viewer_build;
   report.source_dirty = deployment.source_dirty;
   await new Promise(accept => server.listen(0, '127.0.0.1', accept));
   const origin = 'http://127.0.0.1:' + server.address().port;
@@ -43,6 +48,9 @@ try {
   await page.getByRole('heading', { level: 1 }).waitFor();
   assert.match(await page.getByLabel('Availability').innerText(), /Online viewer/);
   assert.equal(await page.getByRole('link', { name: 'Download an example passport' }).getAttribute('href'), '/Attestara/example-passport.json');
+  const versionLink = page.getByRole('link', { name: 'Viewer build metadata' });
+  assert.equal(await versionLink.getAttribute('href'), '/Attestara/version.json');
+  assert.equal(await versionLink.innerText(), 'Viewer build ' + version.viewer_build);
   await page.getByRole('link', { name: 'Passport', exact: true }).click();
   await page.getByLabel('Choose passport file').setInputFiles(join(output, 'example-passport.json'));
   await page.getByRole('heading', { name: 'attestara-c14-release', exact: true }).waitFor();

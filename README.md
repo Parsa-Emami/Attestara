@@ -49,6 +49,10 @@ exit codes and immutable operation IDs.
 
 ## Downloads and builds
 
+The online viewer includes an automatically calculated build ID and source revision.
+Use [the versioning guide](docs/release/VERSIONING.md) for commit conventions,
+release candidates, and how signed releases differ from Pages deployments.
+
 [Published v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0)
 contains the signed Linux runtime and source archives for its tagged commit.
 The `main` branch contains the current source. Older releases retain their original
@@ -58,6 +62,8 @@ contents; use a current source ZIP to obtain subsequent repository cleanup.
 committed checkout. [Artifact verification and installation](docs/release/ARTIFACTS.md)
 describes independently trusted signatures, checksums and expected source identity.
 The binary distribution needs Node; Go/npm are build tools.
+
+[Prioritized Passport improvements](docs/roadmap/PASSPORT_NEXT.md) describe the next implementation steps.
 
 ## Development checks
 
