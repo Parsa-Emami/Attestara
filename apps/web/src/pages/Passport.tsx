@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { inspectJson } from '../lib/preview.mjs';
+import examplePassport from '../../../../tests/fixtures/attestara/C19/expected.json';
+import { Icon, TrustPanel } from '../ui/Studio';
 
 type EvidenceReference = { path: string; digest: string };
 type PassportData = {
@@ -49,13 +51,17 @@ function readPassport(source: string, maxBytes: number): PassportData {
 
 export function Passport({ maxPreviewBytes }: { maxPreviewBytes: number }) {
   const [passport, setPassport] = useState<PassportData | null>(null);
+  const [sample, setSample] = useState(false);
   const [status, setStatus] = useState('No passport selected.');
   const [error, setError] = useState('');
   const [reading, setReading] = useState(false);
   const activeReader = useRef<FileReader | null>(null);
+  const fileInput = useRef<HTMLInputElement | null>(null);
+  const resultHeading = useRef<HTMLHeadingElement | null>(null);
   const generation = useRef(0);
 
   useEffect(() => () => { generation.current++; activeReader.current?.abort(); }, []);
+  useEffect(() => { if (passport) resultHeading.current?.focus(); }, [passport]);
 
   function cancel() {
     generation.current++;
@@ -63,6 +69,7 @@ export function Passport({ maxPreviewBytes }: { maxPreviewBytes: number }) {
     activeReader.current = null;
     setReading(false);
     setPassport(null);
+    setSample(false);
     setError('');
     setStatus('File reading cancelled.');
   }
@@ -74,6 +81,7 @@ export function Passport({ maxPreviewBytes }: { maxPreviewBytes: number }) {
     activeReader.current = null;
     const current = generation.current;
     setPassport(null);
+    setSample(false);
     setError('');
     setReading(false);
     if (file.size === 0) { setStatus('No passport selected.'); setError('Passport file is empty.'); return; }
@@ -105,34 +113,70 @@ export function Passport({ maxPreviewBytes }: { maxPreviewBytes: number }) {
     try { reader.readAsText(file); } catch { failed(); }
   }
 
-  return <section className="panel" aria-label="Local passport viewer">
-    <div className="eyebrow">Local passport viewer</div>
-    <h2>Choose a release passport</h2>
-    <p>Select a C19 passport JSON file. It stays in memory in this tab and is not uploaded or saved.</p>
-    <label className="file-button">Choose passport file<input aria-label="Choose passport file" type="file" accept=".json,application/json" onChange={event => { load(event.target.files?.[0]); event.target.value = ''; }}/></label>
-    <p className="muted">Maximum {Math.round(maxPreviewBytes / 1024)} KiB · local display only</p>
-    <p role="status" aria-live="polite">{status}</p>
-    {reading && <button type="button" onClick={cancel}>Cancel reading</button>}
-    {error && <p role="alert" className="error">{error}</p>}
-    {passport && <article className="preview">
-      <h3>{passport.release_id}</h3>
+  function loadExample() {
+    generation.current++;
+    activeReader.current?.abort();
+    activeReader.current = null;
+    setReading(false);
+    setPassport(null);
+    setError('');
+    setSample(false);
+    try {
+      setPassport(readPassport(JSON.stringify(examplePassport), maxPreviewBytes));
+      setSample(true);
+      setStatus('Synthetic example loaded locally.');
+    } catch {
+      setStatus('No passport selected.');
+      setError('The built-in example could not be displayed.');
+    }
+  }
+
+  function clear() {
+    setPassport(null);
+    setSample(false);
+    setError('');
+    setStatus('No passport selected.');
+    fileInput.current?.focus();
+  }
+
+  return <>
+    <div className="studio-grid passport-grid">
+      <section className="panel passport-source" aria-label="Local passport viewer">
+        <header className="card-header"><span className="icon-tile"><Icon name="file"/></span><span className="eyebrow">01 / SOURCE</span></header>
+        <h2>Choose a release passport</h2>
+        <p>Inspect your own version 1 JSON file or open an example already included in the viewer.</p>
+        <div className="file-actions"><label className="file-button">Choose passport file<input ref={fileInput} aria-label="Choose passport file" type="file" accept=".json,application/json" onChange={event => { load(event.target.files?.[0]); event.target.value = ''; }}/></label>
+          <button type="button" className="secondary" onClick={loadExample}>Load example</button></div>
+        <p className="muted limit">Maximum {Math.round(maxPreviewBytes / 1024)} KiB · processing stays in this tab</p>
+        <div className="source-status"><span className={reading ? 'status-dot reading' : 'status-dot'} aria-hidden="true"/><p role="status" aria-live="polite">{status}</p></div>
+        {reading && <button type="button" className="secondary" onClick={cancel}>Cancel reading</button>}
+        {error && <p role="alert" className="error">{error}</p>}
+      </section>
+      <TrustPanel/>
+    </div>
+    {passport && <article className="panel preview result" aria-label="Passport result">
+      <header className="result-header"><div><div className="eyebrow">02 / {sample ? 'SYNTHETIC EXAMPLE' : 'SELECTED PASSPORT'}</div><h3 ref={resultHeading} tabIndex={-1}>{passport.release_id}</h3></div><button type="button" className="secondary" onClick={clear}>Clear passport</button></header>
+      <div className="assessment-grid">
+        <section aria-label="Reported policy"><span>Reported policy</span><strong>Claimed policy decision: {passport.policy_decision}</strong></section>
+        <section aria-label="Byte integrity"><span>Byte integrity</span><strong>Not checked</strong></section>
+        <section aria-label="Signer trust"><span>Signer trust</span><strong>Not checked</strong></section>
+      </div>
       <p className="passport-assessment">Viewer assessment: Unverified</p>
-      <p>Claimed policy decision: {passport.policy_decision}</p>
-      <p className="muted">All fields below are claims from the selected file. This viewer has not checked the passport digest, referenced file bytes or signer trust.</p>
+      <p className="muted">All fields below are claims from the {sample ? 'bundled example' : 'selected file'}. This viewer has not checked the passport digest, referenced file bytes or signer trust.</p>
       <dl className="passport-details">
         <div><dt>Passport status</dt><dd>{passport.status}</dd></div>
         <div><dt>Passport verification field</dt><dd>{passport.verification}</dd></div>
-        <div><dt>Source revision</dt><dd>{passport.source_revision}</dd></div>
-        <div><dt>Subject digest</dt><dd>{passport.subject_digest}</dd></div>
-        <div><dt>Evidence digest</dt><dd>{passport.evidence_digest}</dd></div>
-        <div><dt>Policy digest</dt><dd>{passport.policy_digest}</dd></div>
-        <div><dt>Passport digest</dt><dd>{passport.report_digest}</dd></div>
+        <div><dt>Source revision</dt><dd><code>{passport.source_revision}</code></dd></div>
+        <div><dt>Subject digest</dt><dd><code>{passport.subject_digest}</code></dd></div>
+        <div><dt>Evidence digest</dt><dd><code>{passport.evidence_digest}</code></dd></div>
+        <div><dt>Policy digest</dt><dd><code>{passport.policy_digest}</code></dd></div>
+        <div><dt>Passport digest</dt><dd><code>{passport.report_digest}</code></dd></div>
       </dl>
-      <h3>Evidence references</h3>
-      {passport.evidence_references.length ? <table className="passport-evidence"><thead><tr><th scope="col">Path</th><th scope="col">Claimed digest</th></tr></thead><tbody>{passport.evidence_references.map(reference => <tr key={reference.path}><td>{reference.path}</td><td>{reference.digest}</td></tr>)}</tbody></table> : <p>No evidence references.</p>}
-      <h3>Warnings</h3>
-      {passport.warnings.length ? <ul>{passport.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul> : <p>No warnings.</p>}
-      <button type="button" onClick={() => { setPassport(null); setStatus('No passport selected.'); }}>Clear passport</button>
+      <div className="result-evidence"><h4>Evidence references</h4>
+        {passport.evidence_references.length ? <table className="passport-evidence"><thead><tr><th scope="col">Path</th><th scope="col">Claimed digest</th></tr></thead><tbody>{passport.evidence_references.map(reference => <tr key={reference.path}><td><code>{reference.path}</code></td><td><code>{reference.digest}</code></td></tr>)}</tbody></table> : <p>No evidence references.</p>}
+        <h4>Warnings</h4>
+        {passport.warnings.length ? <ul>{passport.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul> : <p>No warnings.</p>}
+      </div>
     </article>}
-  </section>;
+  </>;
 }

@@ -53,6 +53,10 @@ test('keyboard navigation, live status and narrow reflow remain usable', async (
   await page.getByRole('link', { name: 'Passport', exact: true }).focus();
   await expect(page.getByRole('link', { name: 'Passport', exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Open passport viewer', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Set up the local CLI', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByLabel('Choose JSON file')).toBeFocused();
   await expect(page.locator('.file-button')).toHaveCSS('outline-style', 'solid');
   await expect(page.getByLabel('Availability')).toHaveAttribute('aria-live', 'polite');
