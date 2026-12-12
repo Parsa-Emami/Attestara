@@ -8,7 +8,7 @@ import { Passport } from './pages/Passport';
 import { BrandMark, Icon, TrustPanel } from './ui/Studio';
 import './styles.css';
 
-type Runtime = { projectId: string; apiBasePath: string; engineEnabled: false; maxPreviewBytes: number };
+type Runtime = ReturnType<typeof validateRuntimeConfig>;
 type Route = 'workspace' | 'passport';
 const staticPages = __ATTESTARA_STATIC_PAGES__;
 const staticAvailability = 'Online viewer. Verification and snapshots run in the local CLI.';
@@ -96,7 +96,8 @@ function App({ config }: { config: Runtime }) {
 const root = createRoot(document.getElementById('root')!);
 fetch(`${import.meta.env.BASE_URL}runtime-config.json`, { cache: 'no-store', credentials: 'omit' }).then(async response => {
   if (!response.ok) throw new Error('Workspace configuration is unavailable.');
-  return validateRuntimeConfig(await response.json(), project.slug) as Runtime;
+  const rawConfig: unknown = await response.json();
+  return validateRuntimeConfig(rawConfig, project.slug);
 }).then(config => root.render(<StrictMode><App config={config}/></StrictMode>)).catch(() => {
   root.render(<main className="startup-error"><h1>Workspace unavailable</h1><p>The workspace configuration could not be loaded. Reload the page or contact the operator.</p></main>);
 });
