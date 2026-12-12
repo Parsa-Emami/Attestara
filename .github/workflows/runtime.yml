@@ -91,3 +91,31 @@ jobs:
           writeFileSync(process.argv[2], bytes, { mode: 0o700 });
           NODE
           ATTESTARA_TEST_OPA="$RUNNER_TEMP/attestara-opa" GOTOOLCHAIN=local go test -count=1 -v ./tests -run '^TestC15(RealOPAAndBindings|ReopenAndFreshProcess|NoSourceExecutionAndEnvironment|ProviderFailuresAndTimeout)$'
+      - name: Record a bounded synthetic CLI benchmark
+        timeout-minutes: 4
+        shell: bash
+        env:
+          GOTOOLCHAIN: local
+        run: |
+          set -euo pipefail
+          mkdir -p dist/benchmarks
+          node scripts/benchmark-local.mjs > dist/benchmarks/c28.json
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const report = JSON.parse(readFileSync('dist/benchmarks/c28.json', 'utf8'));
+          assert.equal(report.target.runs.length, 2);
+          assert.equal(report.saturation.concurrent_processes, 2);
+          console.log(JSON.stringify({
+            target_profile_verified: report.target_profile_verified,
+            evaluate_wall_ms: report.target.runs.map(run => run.evaluation.wall_ms),
+            verify_wall_ms: report.target.runs.map(run => run.verification.wall_ms)
+          }));
+          NODE
+      - name: Retain benchmark evidence for the exact checkout
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: att-cli-benchmark-${{ github.sha }}
+          path: dist/benchmarks/c28.json
+          retention-days: 14
+          if-no-files-found: error

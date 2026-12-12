@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Try the Attestara Passport viewer, verify release files locally and share reproducible feedback.">
+  <meta name="color-scheme" content="dark light">
+  <title>Field Guide · Attestara</title>
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="./guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><a href="../#passport"><img src="../icon.svg" alt="" width="28" height="28"> Attestara</a><span>Release evidence field guide</span></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">01 / Start here</p>
+      <h1 id="title">Read the claim.<br>Verify the release.</h1>
+      <p>The browser opens a passport. The local CLI checks files and signatures. Start with the bundled example; nothing to install or upload.</p>
+      <a class="action" href="../#passport">Open the Passport viewer</a>
+    </section>
+    <div class="grid">
+      <section class="card" aria-labelledby="inspect">
+        <p class="eyebrow">02 / In your browser</p><h2 id="inspect">Inspect a passport</h2>
+        <ol><li>Choose <strong>Load example</strong>.</li><li>Check that <strong>Reported policy</strong> says <code>pass</code>.</li><li><strong>Byte integrity</strong> and <strong>Signer trust</strong> both stay <strong>Not checked</strong>. The viewer's assessment is <strong>Unverified</strong>.</li></ol>
+        <p>The demo is synthetic. Imported files stay in the tab; the viewer does not run the CLI.</p>
+      </section>
+      <section class="card" aria-labelledby="verify">
+        <p class="eyebrow">03 / On Linux x86_64</p><h2 id="verify">Verify with the local CLI</h2>
+        <p>Start with the <a href="https://github.com/Parsa-Emami/Attestara/blob/main/docs/release/QUICK_START.md">verified quickstart</a>. Establish the signing fingerprint independently before trusting any downloaded artifact.</p>
+        <p>The documented synthetic workflow shows a valid signed check and a rejection after changing a referenced file. Its test key is not a publisher's identity.</p>
+        <a href="https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0">Signed v1.0.0 release</a>
+      </section>
+    </div>
+    <section class="card reference" aria-labelledby="read">
+      <p class="eyebrow">04 / Evidence and feedback</p><h2 id="read">Go one level deeper</h2>
+      <ul>
+        <li><a href="https://github.com/Parsa-Emami/Attestara/blob/main/docs/engineering/POLICY_BYTES_TRUST.md">Technical deep dive and tool boundaries</a></li>
+        <li><a href="https://github.com/Parsa-Emami/Attestara/blob/main/docs/engineering/BENCHMARK_AND_COMPATIBILITY.md">Reproduce the benchmark and read the OS support matrix</a></li>
+        <li><a href="https://github.com/Parsa-Emami/Attestara/blob/main/CONTRIBUTING.md">Contribute a small verified improvement</a></li>
+        <li><a href="https://github.com/Parsa-Emami/Attestara/issues/new?template=independent-evaluation.yml">Report an independent synthetic walkthrough</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>Static field guide. No hosted signing, upload or verification service. <a href="../version.json">Viewer build identity</a></footer>
+</body>
+</html>
