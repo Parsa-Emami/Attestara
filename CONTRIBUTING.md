@@ -37,3 +37,11 @@ For genuine joint work, identify each contributor's actual contribution in the
 pull request. Use a `Co-authored-by: Name <verified-email>` commit trailer only
 with the contributor's consent and their real GitHub-associated email. Never
 assign co-authorship to people who did not contribute.
+
+## Three small ways to help without changing the engine
+
+1. Follow the [quickstart](docs/release/QUICK_START.md) with a clean checkout and file an [evaluation](https://github.com/Parsa-Emami/Attestara/issues/new?template=independent-evaluation.yml). Report the first point of confusion and whether you resolved it without help.
+2. Check the Passport instructions using only a keyboard. Report the first missing focus indicator, unreadable label or mismatch between guide and UI, with viewport and browser version.
+3. Check one [documented compatibility or benchmark claim](docs/engineering/BENCHMARK_AND_COMPATIBILITY.md). Separate observed environment/results from inferred support. A report from an unverified OS is useful but is not release certification.
+
+Use repository-authored synthetic samples, never real release data. None of these tasks requires a signing key or permission to publish.

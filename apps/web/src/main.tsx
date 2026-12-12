@@ -87,7 +87,7 @@ function App({ config }: { config: Runtime }) {
     </main>
     <footer className="site-footer"><div className="shell footer-inner">
       <div><span className="brand"><BrandMark/>{project.name}</span><p>Local file viewing. No telemetry or automatic uploads.</p></div>
-      <div className="footer-links"><a href={userGuide}>User guide</a>{staticPages && <a href={`${import.meta.env.BASE_URL}example-passport.json`} download>Download an example passport</a>}</div>
+      <div className="footer-links"><a href={staticPages ? `${import.meta.env.BASE_URL}guide/` : userGuide}>User guide</a>{staticPages && <a href={`${import.meta.env.BASE_URL}example-passport.json`} download>Download an example passport</a>}</div>
       {staticPages && <a className="build-link" href={`${import.meta.env.BASE_URL}version.json`} aria-label="Viewer build metadata">Viewer build <code>{__ATTESTARA_VIEWER_BUILD__}</code></a>}
     </div></footer>
   </div>;

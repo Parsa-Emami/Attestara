@@ -16,7 +16,7 @@ const server = createServer(async (request, response) => {
     assert.ok(['GET', 'HEAD'].includes(request.method));
     const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     assert.ok(path.startsWith('/Attestara/'));
-    const file = await realpath(resolve(output, path.slice('/Attestara/'.length) || 'index.html'));
+    const file = await realpath(resolve(output, path.slice('/Attestara/'.length) + (path.endsWith('/') ? 'index.html' : '')));
     assert.ok(!relative(output, file).startsWith('..') && (await stat(file)).isFile());
     const bytes = await readFile(file);
     response.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' });
@@ -92,10 +92,24 @@ try {
   await page.goto(origin + '/Attestara/#passport');
   await page.getByLabel('Choose passport file').waitFor();
   assert.equal(await page.locator('link[rel="manifest"]').getAttribute('href'), '/Attestara/manifest.webmanifest');
+  await page.getByRole('link', { name: 'User guide', exact: true }).click();
+  assert.equal(new URL(page.url()).pathname, '/Attestara/guide/');
+  await page.getByRole('heading', { name: /Read the claim/ }).waitFor();
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    for (const width of [320, 375, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Guide overflow at ' + colorScheme + ' ' + width + 'px');
+    }
+  }
+  await page.screenshot({ path: join(diagnostics, 'guide.png'), fullPage: true });
+  await page.getByRole('link', { name: 'Open the Passport viewer', exact: true }).click();
+  await page.getByLabel('Choose passport file').waitFor();
+  assert.equal(new URL(page.url()).hash, '#passport');
   assert.deepEqual(errors, []); assert.deepEqual(failures, []);
   assert.ok(requests.every(request => request.method === 'GET' && new URL(request.url).origin === origin && new URL(request.url).pathname.startsWith('/Attestara/') && !request.url.includes('/api/') && !request.url.includes('NEVER_UPLOAD_THIS_MARKER')));
   await page.screenshot({ path: join(diagnostics, 'viewer.png'), fullPage: true });
-  report.checks = ['Real browser loaded the repository subpath and base-prefixed configuration/assets/manifest.', 'Existing passport import and unverified assessment, JSON preview, clear actions and direct hash navigation passed.', 'Both views reflowed at 320/375/768/1440px. Keyboard sample/clear and focus passed; built-in demo made no request; imported bytes stayed local.'];
+  report.checks = ['Real browser loaded the repository subpath and base-prefixed configuration/assets/manifest.', 'Existing passport import and unverified assessment, JSON preview, clear actions and direct hash navigation passed.', 'Viewer and field guide reflowed at 320/375/768/1440px. Guide round-trip and light/dark modes passed. Keyboard sample/clear and focus passed; built-in demo made no request; imported bytes stayed local.'];
   report.passed = true;
 } catch (error) { report.blockers.push(error.message); }
 finally {

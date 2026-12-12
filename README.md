@@ -1,74 +1,48 @@
 # Attestara
 
-Open-source local release-evidence CLI and browser passport viewer, under [Apache-2.0](LICENSE).
+**Inspect a release passport in the browser. Verify bytes and signer trust with the local CLI.**
 
-Attestara validates release manifests, actual file bytes and CycloneDX 1.7 SBOMs,
-evaluates the built-in evidence-presence rule, produces portable passports and
-assesses Ed25519 signatures against independently configured trust. Immutable
-local snapshots support restart, backup and restore into a new store.
-Policy decisions, byte integrity and signer trust are separate assessments.
+[Try the Passport viewer](https://parsa-emami.github.io/Attestara/#passport) · [Browser field guide](https://parsa-emami.github.io/Attestara/guide/) · [Signed v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0) · [Quick start](docs/release/QUICK_START.md)
 
-## Open the viewer
+<a href="https://parsa-emami.github.io/Attestara/#passport"><img src="docs/media/passport-preview.webp" width="850" alt="Attestara Passport viewer, with a Load example button and separate panels for reported policy, byte integrity and signer trust."></a>
 
-**[Try the Passport viewer](https://parsa-emami.github.io/Attestara/#passport)** · No install or account required.
+Attestara separates three questions that are easy to confuse: did the evidence satisfy a policy, do the release files match their recorded bytes, and is the signer trusted? It validates release manifests and CycloneDX 1.7 SBOMs, assesses Ed25519 signatures against independently configured trust, and stores immutable local snapshots for restart and restore. The built-in rule, `evidence_present`, is not a security scan.
 
-1. Open the viewer and select **Load example** to inspect the bundled synthetic release passport.
-2. Compare **Reported policy** (`pass`), **Byte integrity** (Not checked), and **Signer trust** (Not checked). The viewer’s own assessment stays **Unverified**: the displayed policy result is a claim from the passport, not an independent check.
-3. Want to compare an actual CLI verification? Follow the [synthetic CLI walkthrough](docs/release/USER_GUIDE.md#reproduce-the-c30-cli-result-transcript). It demonstrates a valid fixture and a tampered-byte rejection.
+## Try it in one minute
 
-You can also inspect a passport JSON file on your device without uploading it. The browser viewer does not verify hashes, signatures, or signer trust; use the local CLI for those checks.
+1. Open the viewer and select **Load example**.
+2. **Reported policy** is `pass`. **Byte integrity** and **Signer trust** both say **Not checked**; the viewer's assessment remains **Unverified**.
+3. Use the [synthetic CLI walkthrough](docs/release/USER_GUIDE.md#reproduce-the-c30-cli-result-transcript) to compare that display with a real local check. The expected codes are `0` for evaluate, stored verify and signed verify; `2` after changing a referenced synthetic file.
 
-## Attestara 2.0 work in progress
+No account or installation is needed for the viewer. Files selected in it stay in the tab. The hosted viewer **does not** check hashes, signatures or signer trust; use the local CLI.
 
-The v1.0.0 release remains unchanged. The next version adds a local, read-only `provenance` command to compare in-toto Statement v1 / SLSA provenance v1 subject digests with validated manifest files. It does **not** verify provenance signatures or builder identity and always reports signer trust as `unverified`.
+## Install or build
 
-[Version 2 roadmap](docs/roadmap/ATTESTARA_V2.md) · [SLSA subject binding scope](docs/engineering/SLSA_STATEMENT_BINDING.md). No v2 release or SLSA compliance claim is made.
-
-## Install and run locally
-
-Supported profile: Linux x86_64, one local OS operator. Prerequisites:
-Git, Node 24.19.0, npm 11.9.0 and Go 1.27.2 on PATH.
-See [installation](docs/engineering/CLONE_TO_RUN.md) and the
-[pinned Go source-build instructions](docs/engineering/RESOURCE_LOCK.md).
+- **Published:** [v1.0.0 for Linux x86_64](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0). [Verify the signed package before extracting](docs/release/ARTIFACTS.md). Obtain the fingerprint independently. The packaged local web experience uses Node; Go and npm are source-build tools.
+- **From source:** Linux x86_64, Git, Node 24.19.0, npm 11.9.0 and Go 1.27.2. See [toolchain setup](docs/engineering/CLONE_TO_RUN.md) and [platform evidence](docs/engineering/BENCHMARK_AND_COMPATIBILITY.md#compatibility).
 
 ```sh
 git clone https://github.com/Parsa-Emami/Attestara.git
 cd Attestara
 npm run setup
+bash scripts/reproduce-c30-guide.sh
 npm start
 ```
 
-Open http://127.0.0.1:4173/#passport. Ctrl+C stops the application.
-Choose another port with `npm start -- --port 4301`.
-No database, Docker, domain or paid/cloud account is required.
+Open `http://127.0.0.1:4173/#passport` for the local application. Ctrl+C stops it. No database, Docker, public domain or paid/cloud account is needed.
 
-[Frequently asked questions](docs/release/FAQ.md) explain supported scope, local
-setup and why viewer claims are not verification.
+## Architecture and trust boundaries
 
-[The user guide](docs/release/USER_GUIDE.md) walks through actual CLI evaluation,
-verification, viewing, backup, restart and restore using licensed synthetic inputs.
-[The CLI reference](docs/engineering/LOCAL_WORKFLOW.md) explains signature trust,
-exit codes and immutable operation IDs.
+```text
+release files + manifest + evidence + independent signing trust
+    -> Go CLI: evaluate policy, verify bytes/signature, record local snapshot
+    -> portable passport JSON
+    -> React / TypeScript viewer: inspect claims, never promote them to trust
+```
 
-## Downloads and builds
+The CLI is the verification interface; its [command and exit-code reference](docs/engineering/LOCAL_WORKFLOW.md) documents supported operations. The TypeScript/React/Vite browser viewer and local Node launcher do not make the hosted viewer an API. See the [security model](docs/security/THREAT_MODEL.md), [deep dive and tool comparison](docs/engineering/POLICY_BYTES_TRUST.md), and [FAQ](docs/release/FAQ.md).
 
-The online viewer includes an automatically calculated build ID and source revision.
-Use [the versioning guide](docs/release/VERSIONING.md) for commit conventions,
-release candidates, and how signed releases differ from Pages deployments.
-
-[Published v1.0.0](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0)
-contains the signed Linux runtime and source archives for its tagged commit.
-The `main` branch contains the current source. Older releases retain their original
-contents; use a current source ZIP to obtain subsequent repository cleanup.
-
-`npm run package` builds a fresh runtime and source distribution from a clean
-committed checkout. [Artifact verification and installation](docs/release/ARTIFACTS.md)
-describes independently trusted signatures, checksums and expected source identity.
-The binary distribution needs Node; Go/npm are build tools.
-
-[Prioritized Passport improvements](docs/roadmap/PASSPORT_NEXT.md) describe the next implementation steps.
-
-## Development checks
+## Tests and evidence
 
 ```sh
 npm run check
@@ -78,39 +52,14 @@ npx --no-install playwright install chromium
 npm run test:browser
 ```
 
-After `npm run setup`, run `bash scripts/reproduce-c30-guide.sh` for a
-source-bound synthetic CLI success/tampered-byte regression transcript. It
-checks observed exit codes against the documented expectations without
-changing the original fixtures. See the [C30 walkthrough](docs/release/USER_GUIDE.md#reproduce-the-c30-cli-result-transcript).
+[Full test and release checks](docs/engineering/ENGINE_TESTS.md) · [Reproducible benchmark and historical measurements](docs/engineering/BENCHMARK_AND_COMPATIBILITY.md) · [Verified build identity](https://parsa-emami.github.io/Attestara/version.json).
 
-[Testing](docs/engineering/ENGINE_TESTS.md) documents the optional OPA tests,
-clean-clone workflow and complete release checks. CI retains reports as run
-artifacts rather than committing generated execution logs into the source tree.
+## Release status and roadmap
 
-The supported rule is `evidence_present`; it evaluates a supplied boolean fact,
-not a security scan. Freshness is explicitly classified by the operator.
-Scanner execution, arbitrary policies, multi-user authorization, automatic expiry
-and latest-release authority are unsupported. See [the security model](docs/security/THREAT_MODEL.md).
+**Stable published release:** v1.0.0 on the supported one-operator Linux x86_64 profile. **Development:** the viewer build is identified separately, and the development branch can compare selected in-toto/SLSA subject digests with manifest files. It does not verify provenance signatures or builder identity. No v2 release, native macOS/Windows/ARM64 package validation, multi-user authorization, automatic expiry or SLSA compliance claim. Read the [v2 roadmap](docs/roadmap/ATTESTARA_V2.md), [publication gate](docs/release/RELEASING.md) and [versioning guide](docs/release/VERSIONING.md).
 
-[Contributing](CONTRIBUTING.md) · [Security reports](SECURITY.md) ·
-[Third-party notices](THIRD_PARTY_NOTICES.md) · [Maintenance](docs/release/MAINTENANCE.md).
+## Contribute or get help
 
-## Community and contributions
+Try the fixture and [report an independent walkthrough](https://github.com/Parsa-Emami/Attestara/issues/new?template=independent-evaluation.yml), including an unsuccessful setup. [Contributing](CONTRIBUTING.md) · [Open issues](https://github.com/Parsa-Emami/Attestara/issues) · [Private security reporting](SECURITY.md) · [Apache-2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md).
 
-Attestara welcomes reproducible reports and focused improvements to its local
-CLI, evidence formats, browser viewer and installation documentation.
-
-- [Report a bug](https://github.com/Parsa-Emami/Attestara/issues/new?template=bug_report.yml) with synthetic inputs and redacted observations.
-- [Suggest an improvement](https://github.com/Parsa-Emami/Attestara/issues/new?template=improvement.yml) with a bounded acceptance test.
-- [Submit an independent product evaluation](https://github.com/Parsa-Emami/Attestara/issues/new?template=independent-evaluation.yml) after trying the documented synthetic CLI and viewer workflow. Include the exact source commit, setup steps, and any limitations.
-- [Read the contribution workflow](CONTRIBUTING.md) before opening a pull request.
-
-Use [private security reporting](SECURITY.md) for vulnerabilities rather than
-public issues. The browser viewer is an *inspection-only* interface; contributions
-must not imply that it verifies signatures or byte integrity.
-
-## Maintainer and engineering case study
-
-Built and maintained by **[Parsa Emami](https://parsaaemm.dev/)**, a software engineer and security architect. [Read the Attestara case study](https://parsaaemm.dev/projects/attestara/) for the design rationale, implementation scope, and technical trade-offs behind this repository. An engineering case study of release evidence, CycloneDX SBOMs, byte-integrity verification, Ed25519 signatures, and independently configured trust.
-
-[Professional portfolio](https://parsaaemm.dev/) · [LinkedIn profile](https://www.linkedin.com/in/parsaaemm/) · [GitHub profile](https://github.com/Parsa-Emami)
+Maintained by **[Parsa Emami](https://parsaaemm.dev/)**. [Engineering case study](https://parsaaemm.dev/projects/attestara/) · [GitHub profile](https://github.com/Parsa-Emami).
