@@ -69,7 +69,15 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Passport overflow at ' + width + 'px');
   }
   await page.screenshot({ path: join(diagnostics, 'passport-desktop.png'), fullPage: true });
+  await result.getByRole('button', { name: 'Compare examples' }).press('Enter');
+  const comparison = result.getByRole('region', { name: 'Passport comparison' });
+  await comparison.getByRole('heading', { name: '2 changes' }).waitFor();
+  assert.match(await comparison.innerText(), /Both passports are unverified/);
+  assert.match(await comparison.innerText(), /evidence-copy\.json/);
+  assert.equal(requests.length, requestsBeforeExample);
   await page.setViewportSize({ width: 375, height: 812 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await comparison.getByRole('button', { name: 'Clear comparison' }).press('Enter');
   await result.getByRole('button', { name: 'Clear passport', exact: true }).press('Enter');
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Choose passport file');
   assert.equal(await result.count(), 0);

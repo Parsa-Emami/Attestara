@@ -46,6 +46,29 @@ signature. Test mutations in disposable copies, preserving original fixtures.
 [LOCAL_WORKFLOW.md](../engineering/LOCAL_WORKFLOW.md) gives exact
 formats, signature options, error semantics and independent assessments.
 
+### Compare two passports
+
+In the Passport viewer, select **Load example** and then **Compare examples**.
+Both examples report `pass`. The second omits `evidence-copy.json` and reports
+a different passport digest. The viewer shows two changes. Neither example
+is authoritative, and the differences alone do not establish tampering.
+
+For your own files, use **Choose passport file** for A and **Choose second
+passport** for B. Each file must meet the same version 1 and size limits.
+The viewer compares reported fields, matches evidence by path, and counts
+each added, removed or changed reference once. An edit to the ordered warnings
+list counts as one change. Selecting the same file twice shows **No changes**.
+That means the parsed claims match. The CLI handles verification.
+
+**Export JSON summary** saves a local file with changed digests, reported states
+and change counts. Release IDs and revisions appear only as changed field names.
+Warnings use a change flag. Evidence entries follow path order and include the
+change type and claimed digests, with `null` for an absent reference. Paths,
+filenames and warning text are omitted. Review digests before sharing.
+
+**Clear comparison** keeps A open. Replacing or clearing A discards both
+selections. The viewer keeps the inputs in tab memory and never uploads them.
+
 ### Reproduce the C30 CLI result transcript
 
 After `npm run setup` on the supported Linux toolchain, run:

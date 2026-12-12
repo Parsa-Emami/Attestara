@@ -23,7 +23,7 @@ async function tabTo(page: Page, target: Locator) {
 async function choose(page: Page, bytes: Buffer) {
   const input = page.getByLabel('Choose passport file');
   await tabTo(page, input);
-  await expect(page.locator('.file-button')).toHaveCSS('outline-style', 'solid');
+  await expect(page.locator('.file-button').filter({ has: input })).toHaveCSS('outline-style', 'solid');
   const chooser = page.waitForEvent('filechooser');
   await input.press('Space');
   await (await chooser).setFiles({ name: 'c33-passport.json', mimeType: 'application/json', buffer: bytes });

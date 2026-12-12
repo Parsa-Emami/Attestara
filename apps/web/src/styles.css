@@ -106,6 +106,29 @@ main.shell { min-height: 70vh; padding-block: clamp(1.5rem, 4vw, 3.4rem); }
 .passport-evidence th { color: var(--muted); }
 .passport-evidence th:first-child { width: 34%; }
 .result-evidence ul { padding-inline-start: 1.2rem; overflow-wrap: anywhere; }
+.comparison { margin-top: 1rem; border: 1px solid #504565; border-radius: .85rem; background: #12121c; }
+.comparison-toolbar,.comparison-export { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: .9rem 1rem; }
+.comparison-toolbar { background: linear-gradient(110deg,#28203d,#1b192a); border-radius: inherit; }
+.comparison-toolbar h4,.comparison-toolbar .file-actions,.comparison-export p { margin: 0; }
+.comparison > p { margin: .75rem 1rem; }
+.comparison-result { padding: 0 1rem; font-size: .87rem; }
+.comparison-result h4 { font-size: 1.55rem; width: fit-content; scroll-margin-top: 6rem; }
+.comparison-result h5 { font-size: .88rem; margin: .8rem 0 .45rem; }
+.comparison-sources,.change-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+.comparison-sources { margin-bottom: 1rem; }
+.comparison-sources > div { padding: .7rem .85rem; border-radius: .6rem; background: #222033; color: var(--subtle); }
+.comparison-sources strong { display: block; color: var(--text); font-size: 1rem; margin-block: .15rem; }
+.change-row { padding-bottom: .9rem; border-top: 1px solid var(--line); }
+.change-pair > div { display: flex; gap: .6rem; align-items: start; font-size: .82rem; }
+.change-pair code,.change-pair li { white-space: pre-wrap; unicode-bidi: isolate; }
+.change-pair ol { margin: 0; padding-left: 2rem; }
+.side,.change-kind { border-radius: .3rem; font: 700 .72rem/1.45 var(--mono); background: #322b46; color: var(--accent); padding: .12rem .42rem; }
+.change-kind { display: inline-block; text-transform: uppercase; margin-right: .35rem; }
+.change-kind.added { background: #18302b; color: var(--mint); }
+.change-kind.removed { background: #382a25; color: var(--warn); }
+.comparison-export { padding-inline: 0; border-top: 1px solid var(--line); }
+.comparison-export p { flex: 1 1 22rem; }
+.original-passport summary { cursor: pointer; margin-top: .75rem; padding-block: .6rem; color: var(--accent); font-weight: 650; }
 .notice { display: flex; align-items: center; gap: .8rem; margin-top: .9rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .8rem; background: #11121b; font-size: .84rem; }
 .notice div { flex: 1; }
 .notice p { margin: .15rem 0 0; color: var(--muted); }
@@ -121,6 +144,7 @@ main.shell { min-height: 70vh; padding-block: clamp(1.5rem, 4vw, 3.4rem); }
 .startup-error { width: min(36rem,calc(100% - 2rem)); margin: 5rem auto; }
 .startup-error h1 { margin-bottom: .7rem; }
 @media (max-width: 790px) {
+  .comparison-sources,.change-pair { grid-template-columns: minmax(0,1fr); }
   .hero { grid-template-columns: minmax(0,1fr); }
   .hero-art { display: none; }
   .hero-private { width: fit-content; }

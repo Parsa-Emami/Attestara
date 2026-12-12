@@ -14,7 +14,8 @@ Policy decisions, byte integrity and signer trust are separate assessments.
 
 1. Open the viewer and select **Load example** to inspect the bundled synthetic release passport.
 2. Compare **Reported policy** (`pass`), **Byte integrity** (Not checked), and **Signer trust** (Not checked). The viewer’s own assessment stays **Unverified**: the displayed policy result is a claim from the passport, not an independent check.
-3. Want to compare an actual CLI verification? Follow the [synthetic CLI walkthrough](docs/release/USER_GUIDE.md#reproduce-the-c30-cli-result-transcript). It demonstrates a valid fixture and a tampered-byte rejection.
+3. Select **Compare examples** to see a missing evidence reference and a changed passport digest. You can also [compare two local passports](docs/release/USER_GUIDE.md#compare-two-passports) and export a JSON summary.
+4. Follow the [synthetic CLI walkthrough](docs/release/USER_GUIDE.md#reproduce-the-c30-cli-result-transcript) to see a valid fixture and a tampered-byte rejection.
 
 You can also inspect a passport JSON file on your device without uploading it. The browser viewer does not verify hashes, signatures, or signer trust; use the local CLI for those checks.
 
