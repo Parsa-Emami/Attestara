@@ -16,6 +16,8 @@ Attestara separates three questions that are easy to confuse: did the evidence s
 
 No account or installation is needed for the viewer. Files selected in it stay in the tab. The hosted viewer **does not** check hashes, signatures or signer trust; use the local CLI.
 
+Community walkthrough: [A release policy passed. What did you actually verify?](https://dev.to/parsa_emami/a-release-policy-passed-what-did-you-actually-verify-bck) explains how to distinguish a reported decision from independently checked bytes and signer trust, using the built-in sample.
+
 ## Install or build
 
 - **Published:** [v1.0.0 for Linux x86_64](https://github.com/Parsa-Emami/Attestara/releases/tag/v1.0.0). [Verify the signed package before extracting](docs/release/ARTIFACTS.md). Obtain the fingerprint independently. The packaged local web experience uses Node; Go and npm are source-build tools.
