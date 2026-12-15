@@ -34,10 +34,12 @@ export function assertCandidate({ commit, main, runs, report, tagExists, release
   check(main === commit, 'Candidate must be the exact current main commit');
   check(!tagExists && !releaseExists, 'Release/tag already exists; never overwrite it');
   check(report?.passed === true && report.scope === 'release-gate' && report.profile === 'local-cli-snapshots' && report.source?.commit === commit && report.results?.source_unchanged === true && report.blockers?.length === 0 && JSON.stringify(report.commands?.map(command => command.id)) === JSON.stringify(requiredGatePhases) && report.commands.every(c => c.exit_code === 0 && !c.signal && !c.timed_out && !c.interrupted), 'Fresh complete gate report required for this source');
-  for (const name of workflows) {
-    const matching = runs.filter(run => run.path === '.github/workflows/' + name && run.head_sha === commit && run.head_branch === 'main' && ['push', 'workflow_dispatch'].includes(run.event)).sort((a, b) => b.id - a.id);
-    check(matching[0]?.status === 'completed' && matching[0]?.conclusion === 'success', 'Latest candidate workflow must succeed: ' + name);
-  }
+  // Use the same selected runs for the gate and for the candidate receipt.
+  return workflows.map(name => {
+    const run = runs.filter(item => item.path === '.github/workflows/' + name && item.head_sha === commit && item.head_branch === 'main' && ['push', 'workflow_dispatch'].includes(item.event) && Number.isSafeInteger(item.id) && item.id > 0).sort((a, b) => b.id - a.id)[0];
+    check(run?.status === 'completed' && run.conclusion === 'success', 'Latest candidate workflow must succeed: ' + name);
+    return { id: run.id, run_attempt: run.run_attempt ?? null, path: run.path, head_sha: run.head_sha, head_branch: run.head_branch, event: run.event, conclusion: run.conclusion, url: run.html_url };
+  });
 }
 
 export function findPreparedRun(commit, runs, currentRunId) {
@@ -66,7 +68,7 @@ async function candidateState(commit, report, manifest, request, requirePrepared
   ]);
   check(Array.isArray(runs?.workflow_runs) && runs.total_count <= 100, 'Missing or truncated workflow history');
   check(Array.isArray(releases) && releases.length < 100, 'Missing or truncated draft release history');
-  assertCandidate({ commit, main: main?.commit?.sha, runs: runs.workflow_runs, report, tagExists: !!tag, releaseExists: !!release || releases.some(r => r.tag_name === manifest.tag) });
+  const acceptedWorkflows = assertCandidate({ commit, main: main?.commit?.sha, runs: runs.workflow_runs, report, tagExists: !!tag, releaseExists: !!release || releases.some(r => r.tag_name === manifest.tag) });
   let preparation;
   if (requirePrepared) {
     const prior = findPreparedRun(commit, runs.workflow_runs, process.env.GITHUB_RUN_ID);
@@ -77,7 +79,7 @@ async function candidateState(commit, report, manifest, request, requirePrepared
     check(artifact, 'Retained unsigned preparation candidate is required for review');
     preparation = { run_id: prior.id, url: prior.html_url, artifact_id: artifact.id };
   }
-  return { commit, ...(preparation ? { preparation } : {}), workflows: runs.workflow_runs.filter(r => workflows.some(name => r.path === '.github/workflows/' + name)).map(r => ({ id: r.id, path: r.path, conclusion: r.conclusion, url: r.html_url })) };
+  return { commit, ...(preparation ? { preparation } : {}), workflows: acceptedWorkflows };
 }
 
 export async function assessRelease({ directory, commit, manifest, signature = true }) {

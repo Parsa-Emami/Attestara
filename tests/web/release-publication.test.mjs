@@ -23,6 +23,27 @@ test('C40 requires the latest successful five workflows and exact main/gate sour
   }
 });
 
+test('C40 receipts list only the workflows that satisfied the exact source gate', () => {
+  const accepted = { ...runs[0], id: 50, run_attempt: 2, event: 'workflow_dispatch', html_url: 'https://github.com/Parsa-Emami/Attestara/actions/runs/50' };
+  const history = [
+    { ...runs[0], id: 90, head_sha: 'b'.repeat(40) },
+    { ...runs[0], id: 100, event: 'pull_request' },
+    { ...runs[0], id: 110, head_branch: 'develop' },
+    { ...runs[0], id: 120, event: 'schedule' },
+    { ...runs[0], id: '130' },
+    { ...runs[0], conclusion: 'failure' },
+    accepted,
+    ...runs.slice(1).reverse(),
+  ];
+  const receipt = assertCandidate({ commit, main: commit, runs: history, report, tagExists: false, releaseExists: false });
+  assert.deepEqual(receipt.map(row => row.id), [50, 2, 3, 4, 5]);
+  assert.deepEqual(receipt[0], {
+    id: 50, run_attempt: 2, path: '.github/workflows/contracts.yml', head_sha: commit,
+    head_branch: 'main', event: 'workflow_dispatch', conclusion: 'success', url: accepted.html_url,
+  });
+  assert.ok(receipt.every(row => row.head_sha === commit && row.conclusion === 'success'));
+});
+
 async function fixture(t) {
   const directory = await mkdtemp(join(tmpdir(), 'attestara-c40-sign-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
@@ -135,6 +156,8 @@ test('C40 complete publication and public re-download authenticate the same byte
   };
   const proof = await publishRelease({ ...f, commit, report, authorized: true, request });
   assert.equal(proof.published, true); assert.equal(uploaded.length, 6);
+  assert.deepEqual(proof.candidate.workflows.map(row => row.id), [1, 2, 3, 4, 5]);
+  assert.ok(proof.candidate.workflows.every(row => row.head_sha === commit && row.head_branch === 'main'));
   assert.equal(proof.candidate.preparation.run_id, preparation.id);
   const download = join(f.directory, 'download');
   const fetchFile = async (url, path) => writeFile(path, blobs.get(url), { flag: 'wx' });
