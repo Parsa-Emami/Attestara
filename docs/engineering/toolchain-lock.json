@@ -10,7 +10,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "vite": "8.3.4",
+    "vite": "8.4.2",
     "typescript": "7.0.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
@@ -25,7 +25,7 @@
   ],
   "lockfile": {
     "path": "package-lock.json",
-    "sha256": "2512e1850692f4fe46cebd1b04ac9c33a2ca3269fbf6800f1a026e6fdc8b6570"
+    "sha256": "0d925e77ca5fc24190b7ef190ed2ce65230bdbfd267de1549392b95cf95abc1c"
   },
   "engine_toolchain": "Go 1.27.2 from pinned official source; application dependencies are locked in go.mod/go.sum.",
   "schema_version": 1,
@@ -413,6 +413,6 @@
   ],
   "notices": {
     "path": "THIRD_PARTY_NOTICES.md",
-    "sha256": "61a0883a6b0fbe612fbfceaf40f60f5fdc148bd12a979c2de7988e9a2e29549a"
+    "sha256": "4b8335697603c193d3c9057c184260ac09074de309c65240791515f9f4b053e7"
   }
 }
