@@ -14,7 +14,7 @@
     "typescript": "7.0.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "@playwright/test": "1.64.1"
+    "@playwright/test": "1.66.0"
   },
   "registry_source": "https://registry.npmjs.org/",
   "official_sources": [
@@ -25,7 +25,7 @@
   ],
   "lockfile": {
     "path": "package-lock.json",
-    "sha256": "2512e1850692f4fe46cebd1b04ac9c33a2ca3269fbf6800f1a026e6fdc8b6570"
+    "sha256": "42b6ced2795101a8c44355be14b735a23443570b9f74b3c08442cb18c3d3f33f"
   },
   "engine_toolchain": "Go 1.27.2 from pinned official source; application dependencies are locked in go.mod/go.sum.",
   "schema_version": 1,
@@ -413,6 +413,6 @@
   ],
   "notices": {
     "path": "THIRD_PARTY_NOTICES.md",
-    "sha256": "61a0883a6b0fbe612fbfceaf40f60f5fdc148bd12a979c2de7988e9a2e29549a"
+    "sha256": "40ecf2200dfd178936f01cb18eec4b47497a9ba66310a27c12b5f78c60e97363"
   }
 }

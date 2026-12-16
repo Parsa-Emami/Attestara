@@ -1,11 +1,11 @@
 # Third-party inventory
 
-Updated 2026-10-16. These current web facts come from the committed npm lockfile. C31 packages the distributed runtime license texts and CycloneDX SBOM; this index is not compliance certification.
+Updated 2026-12-16. These current web facts come from the committed npm lockfile. C31 packages the distributed runtime license texts and CycloneDX SBOM; this index is not compliance certification.
 
 | Resource | Version | Declared license |
 |---|---|---|
 | `@oxc-project/types` | 0.154.0 | MIT |
-| `@playwright/test` | 1.64.1 | Apache-2.0 |
+| `@playwright/test` | 1.66.0 | Apache-2.0 |
 | `@rolldown/binding-android-arm-eabi` | 1.2.14 | MIT |
 | `@rolldown/binding-android-arm64` | 1.2.14 | MIT |
 | `@rolldown/binding-darwin-arm64` | 1.2.14 | MIT |
@@ -63,8 +63,8 @@ Updated 2026-10-16. These current web facts come from the committed npm lockfile
 | `nanoid` | 3.3.20 | MIT |
 | `picocolors` | 1.1.1 | ISC |
 | `picomatch` | 4.0.7 | MIT |
-| `playwright` | 1.64.1 | Apache-2.0 |
-| `playwright-core` | 1.64.1 | Apache-2.0 |
+| `playwright` | 1.66.0 | Apache-2.0 |
+| `playwright-core` | 1.66.0 | Apache-2.0 |
 | `postcss` | 8.5.30 | MIT |
 | `react` | 19.3.1 | MIT |
 | `react-dom` | 19.3.1 | MIT |
