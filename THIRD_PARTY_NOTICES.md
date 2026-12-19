@@ -5,7 +5,7 @@ Updated 2026-12-16. These current web facts come from the committed npm lockfile
 | Resource | Version | Declared license |
 |---|---|---|
 | `@oxc-project/types` | 0.161.0 | MIT |
-| `@playwright/test` | 1.64.1 | Apache-2.0 |
+| `@playwright/test` | 1.66.0 | Apache-2.0 |
 | `@rolldown/binding-android-arm-eabi` | 1.4.0 | MIT |
 | `@rolldown/binding-android-arm64` | 1.4.0 | MIT |
 | `@rolldown/binding-darwin-arm64` | 1.4.0 | MIT |
@@ -65,8 +65,8 @@ Updated 2026-12-16. These current web facts come from the committed npm lockfile
 | `napi-windows-process-start-time` | 0.1.0 | MIT |
 | `picocolors` | 1.1.1 | ISC |
 | `picomatch` | 4.0.7 | MIT |
-| `playwright` | 1.64.1 | Apache-2.0 |
-| `playwright-core` | 1.64.1 | Apache-2.0 |
+| `playwright` | 1.66.0 | Apache-2.0 |
+| `playwright-core` | 1.66.0 | Apache-2.0 |
 | `postcss` | 8.5.35 | MIT |
 | `react` | 19.3.1 | MIT |
 | `react-dom` | 19.3.1 | MIT |
