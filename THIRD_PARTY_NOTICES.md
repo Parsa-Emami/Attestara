@@ -23,7 +23,7 @@ Updated 2026-12-16. These current web facts come from the committed npm lockfile
 | `@rolldown/binding-win32-arm64-msvc` | 1.4.0 | MIT |
 | `@rolldown/binding-win32-x64-msvc` | 1.4.0 | MIT |
 | `@rolldown/pluginutils` | 1.1.2 | MIT |
-| `@types/react` | 19.3.0 | MIT |
+| `@types/react` | 19.3.4 | MIT |
 | `@types/react-dom` | 19.3.0 | MIT |
 | `@typescript/typescript-aix-ppc64` | 7.0.2 | Apache-2.0 |
 | `@typescript/typescript-darwin-arm64` | 7.0.2 | Apache-2.0 |
