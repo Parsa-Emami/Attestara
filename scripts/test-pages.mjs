@@ -49,8 +49,17 @@ try {
   assert.match(await page.getByLabel('Availability').innerText(), /Online viewer/);
   assert.equal(await page.getByRole('link', { name: 'Download an example passport' }).getAttribute('href'), '/Attestara/example-passport.json');
   const versionLink = page.getByRole('link', { name: 'Viewer build metadata' });
-  assert.equal(await versionLink.getAttribute('href'), '/Attestara/version.json');
+  const versionPath = await versionLink.getAttribute('href');
+  assert.equal(versionPath, '/Attestara/version.json');
   assert.equal(await versionLink.innerText(), 'Viewer build ' + version.viewer_build);
+  // The evaluation form must point to the same build the reader sees in the footer.
+  const form = await readFile(join(root, '.github/ISSUE_TEMPLATE/independent-evaluation.yml'), 'utf8');
+  const revisionHelp = form.split('id: revision')[0];
+  assert.ok(revisionHelp.includes(`](https://parsa-emami.github.io${versionPath})`), 'Missing viewer metadata link in revision help');
+  assert.match(version.source_commit, /^[a-f0-9]{40}$/);
+  for (const key of ['viewer_build', 'source_commit', 'git rev-parse HEAD']) {
+    assert.ok(revisionHelp.includes('`' + key + '`'), 'Missing revision guidance for ' + key);
+  }
   await page.getByRole('link', { name: 'Passport', exact: true }).click();
   await page.getByRole('button', { name: 'Load example', exact: true }).focus();
   const requestsBeforeExample = requests.length;
