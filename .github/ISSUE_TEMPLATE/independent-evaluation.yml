@@ -5,21 +5,29 @@ body:
   - type: markdown
     attributes:
       value: |
-        Verify a synthetic release manifest and inspect the passport in the viewer. Do not share signing keys or private artifacts.
-        Report potential security vulnerabilities through SECURITY.md, not this public issue.
+        Describe what you tried with the synthetic example. If you only used the viewer, mark the CLI as untested.
+        Keep signing keys and private files out of this public report. [Report security concerns privately](https://github.com/Parsa-Emami/Attestara/security/policy).
         A report is not automatically an endorsement or independent audit.
+
+        **Find the commit for your walkthrough**
+
+        - **Hosted viewer** — Open [build metadata](https://parsa-emami.github.io/Attestara/version.json) in a new tab.
+          Copy `source_commit` only if `viewer_build` matches the ID in the viewer footer.
+          If they differ, refresh both tabs and repeat the walkthrough once they match.
+          The passport’s **Source revision** belongs to the sample release.
+        - **Local checkout** — Run `git rev-parse HEAD` in the checkout you tested.
   - type: input
     id: revision
     attributes:
       label: Exact source commit
-      description: Enter the full 40-character Git SHA. Include the release tag if you tested a published build.
+      description: Enter the full 40-character Git SHA. Include the release tag if you tested a published package.
     validations:
       required: true
   - type: textarea
     id: setup
     attributes:
       label: Environment and setup steps
-      description: Include operating system, runtime version and commands used.
+      description: Include your operating system, browser or runtime version and any commands you ran.
     validations:
       required: true
   - type: textarea
